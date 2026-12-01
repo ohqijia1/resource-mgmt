@@ -99,7 +99,7 @@ test.describe('Resource Mgmt CRUD Frontend Tests', () => {
   });
 
 
-  est('Delete Resource', async ({ page }) => {
+  test('Delete Resource', async ({ page }) => {
     await page.goto(BASE_URL);
     // Identify the resource to delete
     const resourceName = 'Laptop-chromium';
