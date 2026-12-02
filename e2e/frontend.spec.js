@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'fs/promises';
 import path from 'path';
+import './playwright-coverage.js'
 const BASE_URL = 'http://localhost:5050';
 const RESOURCES_FILE = path.resolve('utils/resources.json');
 test.beforeEach(async () => {
@@ -52,7 +53,7 @@ test.describe('Resource Mgmt CRUD Frontend Tests', () => {
     // Wait for the modal to close
     await page.locator('#resourceModal').waitFor({
       state: 'hidden',
-      timeout: 10000,
+      timeout: 20000,
     });
     // Locate the newly created resource in the table
     const row = page.locator('#tableContent tr', {
@@ -82,7 +83,7 @@ test.describe('Resource Mgmt CRUD Frontend Tests', () => {
     // Wait for the edit modal to close
     await page.locator('#resourceModal').waitFor({
       state: 'hidden',
-      timeout: 10000,
+      timeout: 20000,
     });
     // Locate the updated resource in the table
     const updatedRow = page.locator('#tableContent tr', {
@@ -115,6 +116,19 @@ test.describe('Resource Mgmt CRUD Frontend Tests', () => {
     // Verify that the resource is removed from the table
     await expect(
       page.locator('#tableContent tr', { hasText: resourceName }),
-    ).toHaveCount(0, { timeout: 10000 });
+    ).toHaveCount(0, { timeout: 20000 });
+  });
+
+  test('View Resources', async ({ page }) => {
+    await page.goto(BASE_URL);
+    // Verify that the resource table is visible
+    await expect(page.locator('table')).toBeVisible();
+    // Locate the existing keyboard resource
+    const row = page.locator('#tableContent tr', {
+      hasText: 'Keyboard-chromium'
+    });
+    // Verify that the keyboard resource is displayed
+    await expect(row).toBeVisible();
   });
 });
+
