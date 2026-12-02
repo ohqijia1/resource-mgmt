@@ -1,8 +1,15 @@
 const fs = require('fs').promises;
 const { addResource } = require('../utils/AddResourceUtil');
-const { viewResources } = require('../utils/ViewResourcesUtil');
+const { viewResources } = require('../utils/ViewResourceUtil');
 const { editResource } = require('../utils/EditResourceUtil');
 const { deleteResource } = require('../utils/DeleteResourceUtil');
+
+jest.mock('fs', () => ({
+    promises: {
+        readFile: jest.fn(),
+        writeFile: jest.fn()
+    }
+}));
 describe('Unit Tests for Utils', () => {
     // Reset mocks before each test to avoid "leaking" state between tests
     beforeEach(() => {
@@ -11,8 +18,8 @@ describe('Unit Tests for Utils', () => {
     it('addResource should add a resource', async () => {
         // Mock resources.json so it starts as an empty array
         const existingData = JSON.stringify([]);
-        fs.readFile.mockResolvedValueOnce(existingData); // this resolves the read
-        // of utils / resources.json
+        fs.readFile.mockResolvedValueOnce(existingData);
+        // this resolves the read of utils resources.json
         fs.writeFile.mockResolvedValue();
         const req = {
             body: {
@@ -53,7 +60,7 @@ describe('Unit Tests for Utils', () => {
         expect(response[0].name).toEqual('Test Resource');
     });
 
-    t('editResource should update resource', async () => {
+    it('editResource should update resource', async () => {
         const mockData = JSON.stringify([
             {
                 name: 'Test Resource',
