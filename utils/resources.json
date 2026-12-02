@@ -14,10 +14,10 @@
     "owner": "admin@example.com"
   },
   {
-    "id": "lt-chromium",
-    "name": "Laptop-chromium",
+    "name": "Projector-chromium",
     "location": "Room 101",
-    "description": "Dell Laptop",
-    "owner": "admin@example.com"
+    "description": "HD Projector",
+    "owner": "admin@example.com",
+    "id": "1796184573362860"
   }
 ]
